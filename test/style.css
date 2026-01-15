@@ -1,0 +1,80 @@
+:root {
+    --bg: #050505;
+    --card: rgba(20, 20, 20, 0.7);
+    --accent: #004d40;
+    --neon: #00e676;
+    --text: #ffffff;
+    --border: rgba(0, 77, 64, 0.3);
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    display: flex;
+    height: 100vh;
+}
+
+/* Sidebar Navigation */
+.sidebar {
+    width: 240px;
+    background: #000;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.logo span { color: var(--neon); }
+
+.nav-menu { list-style: none; padding: 0; margin-top: 50px; }
+.nav-menu li {
+    padding: 15px;
+    cursor: pointer;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    transition: 0.3s;
+}
+.nav-menu li.active, .nav-menu li:hover { background: var(--accent); }
+
+/* Bento Grid */
+.content { flex: 1; padding: 30px; overflow-y: auto; }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+.bento-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.glass {
+    background: var(--card);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+}
+
+.wide { grid-column: span 2; }
+
+/* Cockpit Specific */
+.cockpit-display {
+    max-width: 900px;
+    margin: 0 auto;
+    height: 500px;
+    border-radius: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    border: 2px solid var(--accent);
+}
+
+.speedometer { font-size: 80px; font-weight: bold; text-shadow: 0 0 20px var(--neon); }
+.battery-gauge { width: 300px; height: 30px; background: #222; border-radius: 15px; position: relative; overflow: hidden; }
+.fill { height: 100%; background: var(--neon); transition: width 0.5s; }
+
+.btn-primary { background: var(--neon); color: black; border: none; padding: 10px 20px; border-radius: 5px; font-weight: bold; cursor: pointer; }
+.btn-action { background: transparent; border: 1px solid var(--neon); color: var(--neon); padding: 10px 20px; border-radius: 5px; cursor: pointer; margin: 5px; }

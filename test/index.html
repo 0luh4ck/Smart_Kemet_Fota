@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kemet OS | Automotive Intelligence</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dark-mode">
+    <nav class="sidebar">
+        <div class="logo-container">
+            <h1 class="logo">KEMET<span>OS</span></h1>
+        </div>
+        <ul class="nav-menu">
+            <li onclick="switchTab('admin')" class="active">Fleet Command</li>
+            <li onclick="switchTab('cockpit')">Digital Cockpit</li>
+        </ul>
+        <div class="mode-switch">
+            <span>Dark Mode</span>
+            <input type="checkbox" id="theme-toggle" checked>
+        </div>
+    </nav>
+
+    <main class="content">
+        <section id="admin-tab" class="tab-content active">
+            <header class="tab-header">
+                <h2>Fleet Command Center</h2>
+                <div class="stats-overview">
+                    <div class="stat-card">En Ligne: <span id="online-count">0</span></div>
+                    <div class="stat-card">Mises à jour: <span id="update-count">0</span></div>
+                </div>
+            </header>
+
+            <div class="bento-grid">
+                <div class="grid-item wide glass">
+                    <h3>Enregistrer un Véhicule</h3>
+                    <div class="input-row">
+                        <input type="text" id="vin-input" placeholder="Numéro de série (VIN)...">
+                        <button class="btn-primary" onclick="createNewVehicle()">Générer Digital Twin</button>
+                    </div>
+                </div>
+                
+                <div class="grid-item glass" id="fleet-list-container">
+                    <h3>Ma Flotte</h3>
+                    <div id="fleet-grid" class="fleet-grid"></div>
+                </div>
+
+                <div class="grid-item glass">
+                    <h3>IA Insights (Constructeur)</h3>
+                    <div id="ai-recommendations" class="ai-box">
+                        <p class="placeholder">Analyse de la densité de flotte en cours...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="cockpit-tab" class="tab-content">
+            <div class="cockpit-display glass">
+                <div class="cockpit-header">
+                    <div id="vehicle-vin-display">Pas de véhicule sélectionné</div>
+                    <div id="network-status">Réseau: Stable</div>
+                </div>
+                
+                <div class="main-gauge">
+                    <div class="speedometer">
+                        <span id="speed-val">0</span>
+                        <label>KM/H</label>
+                    </div>
+                    <div class="battery-gauge">
+                        <div id="battery-fill" class="fill"></div>
+                        <span id="battery-percent">80%</span>
+                    </div>
+                </div>
+
+                <div class="cockpit-controls">
+                    <button class="btn-action" onclick="toggleCharge()">Mise en Charge</button>
+                    <button class="btn-action" onclick="toggleSimulation()">Démarrer Trajet</button>
+                </div>
+
+                <div id="cockpit-notifications"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

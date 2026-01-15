@@ -1,0 +1,580 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap');
+
+:root {
+    /* Palette Monochrome + Vert Émeraude Profond */
+    --kemet-black: #000000;
+    --kemet-white: #ffffff;
+    --accent-green: #004d40; /* Vert émeraude profond */
+    --accent-green-glow: rgba(0, 77, 64, 0.8);
+    --accent-green-light: #00a58a;
+    
+    /* Couleurs principales - Mode Sombre (par défaut) */
+    --dark-bg: var(--kemet-black);
+    --darker-bg: #050505;
+    --card-bg: rgba(0, 0, 0, 0.65);
+
+    /* Accents */
+    --neon-green: var(--accent-green-light);
+    --neon-green-glow: var(--accent-green-glow);
+    --neon-cyan: #00d9ff;
+    --kemet-green-dark: var(--accent-green);
+
+    /* Texte */
+    --text-primary: var(--kemet-white);
+    --text-secondary: #cfcfcf;
+    --text-muted: #999999;
+
+    /* Bordures et effets - Glassmorphism */
+    --border-color: rgba(0, 77, 64, 0.9);
+    --glass-bg: rgba(0, 0, 0, 0.75);
+    --glass-border: rgba(0, 77, 64, 0.9);
+    
+    /* Typographie */
+    --font-primary: 'Montserrat', 'Roboto', system-ui, -apple-system, sans-serif;
+}
+
+/* Mode Clair */
+body.light-mode {
+    --dark-bg: #f5f5f5;
+    --darker-bg: #ffffff;
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --text-primary: #000000;
+    --text-secondary: #333333;
+    --text-muted: #666666;
+    --glass-bg: rgba(255, 255, 255, 0.8);
+    --glass-border: rgba(0, 0, 0, 0.1);
+    --border-color: rgba(0, 217, 102, 0.2);
+}
+
+body.light-mode .glass-card {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+body.light-mode .vehicle-card {
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* Toggle Mode Sombre/Clair */
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 50px;
+    padding: 10px 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 14px;
+    color: var(--text-primary);
+}
+
+.theme-toggle:hover {
+    border-color: var(--neon-green);
+    box-shadow: 0 0 20px var(--neon-green-glow);
+}
+
+.theme-toggle-icon {
+    font-size: 20px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--dark-bg);
+    background-image:
+        radial-gradient(circle at 20% 50%, rgba(0, 77, 64, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(0, 77, 64, 0.08) 0%, transparent 50%);
+    background-attachment: fixed;
+    color: var(--text-primary);
+    font-family: var(--font-primary);
+    letter-spacing: 0.06em;
+    margin: 0;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Grille animée en arrière-plan */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        linear-gradient(rgba(0, 255, 136, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 136, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+    z-index: 0;
+    animation: gridMove 20s linear infinite;
+}
+
+@keyframes gridMove {
+    0% {
+        transform: translate(0, 0);
+    }
+
+    100% {
+        transform: translate(50px, 50px);
+    }
+}
+
+/* Navigation futuriste */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    background: rgba(10, 14, 23, 0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 30px rgba(0, 255, 136, 0.1);
+}
+
+nav::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg,
+            transparent 0%,
+            var(--neon-green) 50%,
+            transparent 100%);
+    animation: scanLine 3s ease-in-out infinite;
+}
+
+@keyframes scanLine {
+
+    0%,
+    100% {
+        opacity: 0.3;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo img {
+    height: 45px;
+    filter: brightness(0) invert(1);
+    transition: all 0.3s ease;
+}
+
+.logo:hover img {
+    filter: brightness(0) invert(1) drop-shadow(0 0 10px var(--neon-green));
+    transform: scale(1.05);
+}
+
+.nav-links button {
+    background: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    padding: 12px 28px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.nav-links button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, var(--neon-green-glow), transparent);
+    transition: left 0.5s ease;
+}
+
+.nav-links button:hover::before {
+    left: 100%;
+}
+
+.nav-links button:hover {
+    border-color: var(--neon-green);
+    color: var(--neon-green);
+    box-shadow: 0 0 20px var(--neon-green-glow);
+    transform: translateY(-2px);
+}
+
+main {
+    position: relative;
+    z-index: 1;
+}
+
+/* Carte glassmorphisme futuriste - Dark Premium */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--accent-green);
+    padding: 40px;
+    border-radius: 24px;
+    margin: 50px auto;
+    max-width: 700px;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(0, 77, 64, 0.5);
+    position: relative;
+    overflow: hidden;
+}
+
+.glass-card::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, var(--neon-green), var(--neon-cyan), var(--neon-purple), var(--neon-green));
+    border-radius: 24px;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background-size: 300% 300%;
+    animation: gradientShift 6s ease infinite;
+}
+
+.glass-card:hover::before {
+    opacity: 0.3;
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.glass-card h2 {
+    color: var(--text-primary);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    background: linear-gradient(135deg, var(--neon-green), var(--neon-cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+}
+
+.glass-card h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--neon-green), transparent);
+    border-radius: 2px;
+}
+
+/* Groupe d'input stylisé */
+.input-group {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.input-group input {
+    flex: 1;
+    min-width: 250px;
+    padding: 16px 24px;
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.input-group input::placeholder {
+    color: var(--text-muted);
+}
+
+.input-group input:focus {
+    border-color: var(--neon-green);
+    box-shadow: 0 0 20px var(--neon-green-glow);
+    background: rgba(15, 23, 42, 0.95);
+}
+
+/* Cartes de véhicules premium - Glassmorphism Dark Premium */
+.vehicle-card {
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--accent-green);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 0 25px rgba(0, 77, 64, 0.35);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    color: var(--text-primary);
+    position: relative;
+    cursor: pointer;
+    animation: cardFadeIn 0.6s ease backwards;
+}
+
+@keyframes cardFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.vehicle-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--neon-green), var(--neon-cyan));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.vehicle-card:hover::before {
+    opacity: 1;
+}
+
+.vehicle-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: var(--accent-green);
+    box-shadow: 0 0 30px var(--accent-green-glow);
+}
+
+/* Image du véhicule avec effet */
+.vehicle-img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    background: linear-gradient(135deg, rgba(0, 255, 136, 0.1), rgba(0, 217, 255, 0.1));
+    transition: all 0.4s ease;
+    position: relative;
+}
+
+.vehicle-card:hover .vehicle-img {
+    transform: scale(1.05);
+    filter: brightness(1.1) saturate(1.2);
+}
+
+.vehicle-card>div {
+    padding: 24px;
+}
+
+.vehicle-card h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: var(--neon-green);
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px var(--neon-green-glow);
+}
+
+.vehicle-card p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-bottom: 12px;
+    font-weight: 500;
+}
+
+/* Grille de flotte */
+.fleet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 35px;
+    padding: 50px 60px;
+}
+
+/* Barre de santé animée */
+.health-fill {
+    height: 10px;
+    background: linear-gradient(90deg, var(--neon-green), var(--neon-cyan));
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 10px var(--neon-green-glow);
+    transition: all 0.3s ease;
+}
+
+.health-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        left: -100%;
+    }
+
+    100% {
+        left: 100%;
+    }
+}
+
+.vehicle-card:hover .health-fill {
+    box-shadow: 0 0 20px var(--neon-green-glow);
+}
+
+/* Boutons futuristes */
+button {
+    background: linear-gradient(135deg, rgba(0, 255, 136, 0.2), rgba(0, 217, 255, 0.2));
+    color: var(--neon-green);
+    border: 1px solid var(--neon-green);
+    padding: 14px 28px;
+    cursor: pointer;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 255, 136, 0.2);
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(0, 255, 136, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease;
+}
+
+button:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+button:hover {
+    background: linear-gradient(135deg, rgba(0, 255, 136, 0.3), rgba(0, 217, 255, 0.3));
+    box-shadow:
+        0 0 30px var(--neon-green-glow),
+        0 6px 20px rgba(0, 255, 136, 0.3);
+    transform: translateY(-2px);
+    border-color: var(--neon-cyan);
+    color: #fff;
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+#addBtn {
+    background: linear-gradient(135deg, var(--neon-green), var(--neon-cyan));
+    color: var(--darker-bg);
+    border: none;
+    font-weight: 700;
+    box-shadow: 0 6px 25px rgba(0, 255, 136, 0.4);
+}
+
+#addBtn:hover {
+    box-shadow:
+        0 0 40px var(--neon-green-glow),
+        0 8px 30px rgba(0, 255, 136, 0.5);
+    transform: translateY(-3px) scale(1.02);
+}
+
+/* Animations de chargement */
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    nav {
+        padding: 15px 30px;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .fleet-grid {
+        grid-template-columns: 1fr;
+        padding: 30px 20px;
+        gap: 25px;
+    }
+
+    .glass-card {
+        margin: 30px 20px;
+        padding: 30px 20px;
+    }
+
+    .input-group {
+        flex-direction: column;
+    }
+
+    .input-group input {
+        min-width: 100%;
+    }
+}

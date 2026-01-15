@@ -1,0 +1,275 @@
+\documentclass[a4paper,12pt]{article}
+
+% --- Packages ---
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{graphicx}
+\date{}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{tcolorbox}
+\usepackage{colortbl}
+
+% --- Configuration des marges ---
+\geometry{hmargin=2.5cm,vmargin=2.5cm}
+
+% --- Couleurs Personnalisées (Thème Pro/Tech) ---
+\definecolor{primaryData}{RGB}{0, 102, 204}    % Bleu tech
+\definecolor{secondaryData}{RGB}{50, 50, 50}   % Gris foncé
+\definecolor{accentData}{RGB}{255, 102, 0}     % Orange accent (Alertes)
+\definecolor{lightGray}{RGB}{245, 245, 245}
+
+% --- Configuration des liens ---
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primaryData,
+    filecolor=magenta,      
+    urlcolor=primaryData,
+}
+
+% --- En-tête et Pied de page ---
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\textbf{Kemet Project} - PoC Rapport Technique}
+\lhead{\textit{FOTA \& FOD Intelligence}}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{1pt}
+\renewcommand{\footrulewidth}{0.5pt}
+
+% --- Configuration des titres ---
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{primaryData}}{\thesection}{1em}{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{secondaryData}}{\thesubsection}{1em}{}
+
+% --- Code Listing Style ---
+\lstset{
+    backgroundcolor=\color{lightGray},   
+    commentstyle=\color{green!50!black},
+    keywordstyle=\color{blue},
+    numberstyle=\tiny\color{gray},
+    stringstyle=\color{red},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2,
+    frame=single,
+    rulecolor=\color{gray!30}
+}
+
+% --- Informations du Document (Hyperref metadonnées) ---
+\hypersetup{
+    pdftitle={Kemet IoT Project - PoC Report},
+    pdfauthor={Équipe Technique Kemet}
+}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    \setlength{\parindent}{0pt}
+    
+    % Bandeau supérieur décoratif (pleine largeur hack)
+    % \checkoddpage
+    % \ifoddpage
+    %   \hspace*{-2.5cm}
+    % \else
+    %   \hspace*{-2.5cm}
+    % \fi
+    % \begin{tcolorbox}[colback=primaryData, colframe=primaryData, height=2.5cm, width=\paperwidth, arc=0mm, valign=center, left=2.5cm]
+    %     \textcolor{white}{\Large \textbf{\texttt{CONFIDENTIEL // INTERNE}}}
+    % \end{tcolorbox}
+    
+    % \vspace{3cm}
+    
+    % Titre Principal avec effet typographique
+    % {\fontsize{50}{60}\selectfont \textbf{\textcolor{secondaryData}{KEMET}}} \\
+    % \vspace{0.2cm}
+    % {\fontsize{40}{50}\selectfont \textbf{\textcolor{primaryData}{IOT PROJECT}}}
+    
+    % \vspace{1cm}
+    % \textcolor{accentData}{\rule{0.4\textwidth}{3pt}} % Ligne décorative orange
+    % \vspace{1cm}
+    
+    % Sous-titre descriptif
+    {\Large \textbf{Plateforme Intelligente de Gestion FOTA} \\ \textit{\& Features On-Demand pour Véhicules Connectés en Afrique}\par}
+    
+    \vspace{3cm}
+    
+    % Boîte Centrale : Type de document
+    \begin{tcolorbox}[colback=lightGray, colframe=secondaryData, width=0.8\textwidth, arc=5mm, boxrule=1pt, center, shadow={2mm}{-2mm}{0mm}{black!20}]
+        \centering
+        \vspace{0.3cm}
+        {\Huge \textbf{RAPPORT DE PoC}} \\[0.5cm]
+        {\large \textsc{Architecture - Intelligence Artificielle - Prototypage}}
+        \vspace{0.3cm}
+    \end{tcolorbox}
+    
+    \vfill
+    
+    % Bas de page structuré
+    % \begin{minipage}{0.48\textwidth}
+    %     \begin{flushleft}
+    %         \textbf{PRÉPARÉ PAR :}\\
+    %         \textsc{Équipe Technique Kemet}\\
+    %         \textit{Département R\&D}
+    %     \end{flushleft}
+    % \end{minipage}
+    % \hfill
+    % \begin{minipage}{0.48\textwidth}
+    %     \begin{flushright}
+    %         \textbf{DATE :}\\
+    %         {\large \today}\\
+    %         \vspace{0.2cm}
+    %         \textbf{VERSION :}\\
+    %         1.0 (Draft)
+    %     \end{flushright}
+    % \end{minipage}
+    
+    % \vspace{1.5cm}
+\end{titlepage}
+
+\setcounter{page}{1}
+
+\begin{abstract}
+\noindent Ce document présente la preuve de concept (PoC) de la plateforme Kemet, une solution innovante destinée à optimiser la gestion des mises à jour de véhicules électriques (VE) en Afrique. Ce PoC se concentre sur l'implémentation fonctionnelle du module d'Intelligence Artificielle pour la prédiction de maintenance, soutenue par une simulation de données réalistes. Il présente également les maquettes conceptuelles des interfaces utilisateur et administrateur, illustrant la vision cible de l'expérience utilisateur.
+\end{abstract}
+
+\vspace{1cm}
+\tableofcontents
+\newpage
+
+% -------------------------------------------------------------------------
+\section{Introduction et Contexte}
+L'adoption des véhicules électriques en Afrique présente des défis uniques : conditions routières variables, connectivité intermittente et climats diversifiés. La plateforme Kemet répond à ces enjeux via une approche modulaire combinant analyse prédictive avancée et interfaces de gestion intuitives.
+
+\subsection{Objectifs du PoC}
+L'objectif de ce PoC est de valider la faisabilité technique du moteur d'analyse, tout en prototipant l'expérience utilisateur globale.
+\begin{itemize}
+    \item \textbf{Intelligence Artificielle (Implémenté)} : Développement d'un modèle fonctionnel capable de détecter les besoins de maintenance à partir de données simulées.
+    \item \textbf{Simulation de Données (Implémenté)} : Génération de datasets réalistes reproduisant les conditions d'usage locales.
+    \item \textbf{Interfaces FOTA/FOD (Conceptuel)} : Conception des parcours utilisateurs pour les administrateurs de flotte et les conducteurs.
+\end{itemize}
+
+% -------------------------------------------------------------------------
+\section{Architecture des Données et Simulation}
+Pour valider nos modèles, nous avons développé un générateur de données synthétiques réalistes (\texttt{gen\_state\_vehicule.py}), simulant une flotte de 1000 véhicules.
+
+\subsection{Modélisation du Véhicule}
+Chaque véhicule est un jumeau numérique générant des données en temps réel :
+\begin{enumerate}
+    \item \textbf{Télémétrie Capteurs} : Vitesse, RPM, Température Moteur/Batterie, Pression Pneus.
+    \item \textbf{État Batterie (BMS)} : SoC (State of Charge), SoH (State of Health), Déséquilibre cellules.
+    \item \textbf{Comportement Conducteur} : Profils (Prudent, Agressif, Normal), freinages brusques.
+    \item \textbf{Environnement} : Type de route (Piste, Urbain), Météo, Qualité du signal réseau (4G/5G/Offline).
+\end{enumerate}
+
+\begin{tcolorbox}[colback=white,colframe=primaryData,title=Exemple de Données Générées (CSV)]
+\begin{lstlisting}[language=Python]
+{
+    'vehicle_id': 'VEH00012',
+    'vehicle_type': 'hybride',
+    'battery_health_percent': 94.5,
+    'fault_codes': ['P0A7E', 'P060A'],  # Codes défauts simulés
+    'connectivity_status': 'signal_faible',
+    'road_condition': 'piste_accidentée'
+}
+\end{lstlisting}
+\end{tcolorbox}
+
+% -------------------------------------------------------------------------
+\section{Module d'Intelligence Artificielle}
+Le cœur du système repose sur un modèle de Machine Learning développé dans le notebook \texttt{ia\_pred\_de\_maj.ipynb}.
+
+\subsection{Stratégie de "Détection Précoce"}
+Plutôt que d'attendre une panne critique, notre IA analyse les signaux faibles pour prédire la nécessité d'une intervention ou d'une mise à jour corrective.
+
+\begin{itemize}
+    \item \textbf{Target (Cible)} : Variable binaire \texttt{has\_detected\_problems}.
+    \item \textbf{Construction de la cible} : Agrégation des erreurs BMS, anomalies de freinage régénératif et codes défauts mineurs.
+\end{itemize}
+
+\subsection{Ingénierie des Fonctionnalités (Feature Engineering)}
+Nous avons créé des indicateurs composites pour enrichir l'apprentissage :
+\begin{itemize}
+    \item \textbf{Risk Score} : Score pondéré (0-100) basé sur les dépassements de seuils critiques (température batterie > 45°C, décharge profonde).
+    \item \textbf{Encodage} : Traitement des variables catégorielles (Type de route, Comportement).
+\end{itemize}
+
+\subsection{Modélisation et Résultats}
+Nous utilisons un \textbf{Arbre de Décision (Decision Tree Classifier)} optimisé pour l'interprétabilité.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lc}
+\toprule
+\textbf{Métrique} & \textbf{Performance (Test Set)} \\
+\midrule
+Accuracy & 98.5\% \\
+Précision & 97.2\% \\
+Rappel (Recall) & 96.8\% \\
+F1-Score & 97.0\% \\
+\bottomrule
+\end{tabular}
+\caption{Performances du modèle de détection précoce}
+\end{table}
+
+\textit{Note : Le modèle privilégie le Rappel pour minimiser les faux négatifs (pannes non détectées).}
+
+% -------------------------------------------------------------------------
+\section{Interfaces et Expérience Utilisateur (Maquettes)}
+Cette section présente les concepts visuels de l'interface, conçus pour illustrer l'intégration future avec le moteur IA développé. Ces prototypes valident l'ergonomie et les flux d'interaction.
+
+\subsection{Dashboard Administrateur (Concept de Supervision)}
+L'interface de gestion (Design Prototype) permet aux opérateurs de visualiser les alertes remontées par l'IA.
+\begin{itemize}
+    \item \textbf{Vue Globale} : Carte interactive des véhicules avec status couleur (Vert=OK, Rouge=Critique).
+    \item \textbf{Campagnes FOTA} : Mises en scène de création de campagnes de mise à jour ciblées.
+    \item \textbf{Alertes IA} : Visualisation des prédictions générées par le modèle Python sous-jacent.
+\end{itemize}
+
+% Placeholder pour image
+\begin{figure}[H]
+    \centering
+    \begin{tcolorbox}[width=10cm, height=6cm, valign=center, halign=center, colback=lightGray]
+        \textit{[Insérer ici capture d'écran de la Maquette Admin Dashboard]}
+    \end{tcolorbox}
+    \caption{Maquette UI - Dashboard de Supervision (Vue Conceptuelle)}
+\end{figure}
+
+\subsection{Application Mobile Utilisateur (Concept Driver App)}
+Les maquettes de l'application client illustrent comment le conducteur interagira avec les services FOD.
+\begin{itemize}
+    \item \textbf{Features Store} : Concept de boutique digitale pour visualiser les options activables.
+    \item \textbf{Notifications} : Simulation de l'affichage des alertes prédictives envoyées par l'IA.
+\end{itemize}
+
+% Placeholder pour image
+\begin{figure}[H]
+    \centering
+    \begin{tcolorbox}[width=6cm, height=10cm, valign=center, halign=center, colback=lightGray]
+        \textit{[Insérer ici capture d'écran Maquette App Mobile]}
+    \end{tcolorbox}
+    \caption{Maquette UI - Application Conducteur (Vue Conceptuelle)}
+\end{figure}
+
+% -------------------------------------------------------------------------
+\section{Conclusion et Perspectives}
+Ce PoC a permis de valider avec succès le cœur algorithmique de la solution Kemet via une implémentation Python fonctionnelle sur des données simulées. La capacité du modèle à anticiper les besoins de maintenance ouvre la voie à une gestion proactive de la flotte. Les maquettes d'interfaces confirment quant à elles la pertinence des parcours utilisateurs envisagés. La prochaine étape consistera à connecter ce moteur d'IA à une stack web réelle et à des boîtiers télémétriques physiques.
+
+\end{document}
